@@ -1,0 +1,417 @@
+1
+00:00:00,490 --> 00:00:02,390
+The dApp looks familiar.
+
+2
+00:00:02,430 --> 00:00:05,390
+How would you know
+if the files behind it had changed?
+
+3
+00:00:05,430 --> 00:00:07,340
+If the frontend is tampered with,
+
+4
+00:00:07,380 --> 00:00:11,130
+it can frame a bad request
+to look like a routine one.
+
+5
+00:00:11,170 --> 00:00:14,500
+Everything the browser
+runs arrives as files.
+
+6
+00:00:14,540 --> 00:00:17,990
+And those are exactly
+the files we want to pin down.
+
+7
+00:00:18,030 --> 00:00:19,740
+There's no reference point,
+
+8
+00:00:19,780 --> 00:00:22,960
+no list of what the files
+were supposed to be.
+
+9
+00:00:23,000 --> 00:00:25,990
+That's the gap DappFence
+is built to close.
+
+10
+00:00:26,030 --> 00:00:30,980
+In this video, I'll add DappFence
+to a Vite dApp, step by step.
+
+11
+00:00:31,020 --> 00:00:35,960
+At build time, the frontend
+files are hashed with SHA-256,
+
+12
+00:00:36,000 --> 00:00:39,360
+and those hashes go into
+an integrity manifest.
+
+13
+00:00:39,400 --> 00:00:43,600
+I picked the Vite path
+because it's a plain static build.
+
+14
+00:00:43,640 --> 00:00:46,040
+You need Node 22 or higher,
+
+15
+00:00:46,080 --> 00:00:51,240
+and a modern browser with service
+worker and IndexedDB support.
+
+16
+00:00:51,280 --> 00:00:55,300
+Step one. Install the Vite
+plugin and the core package.
+
+17
+00:00:55,340 --> 00:00:59,500
+The core package is the security
+framework itself.
+
+18
+00:00:59,540 --> 00:01:04,760
+Service worker registration,
+fetch interception, manifest verification.
+
+19
+00:01:04,800 --> 00:01:08,280
+Add the plugin to your Vite config,
+listed last.
+
+20
+00:01:08,320 --> 00:01:11,940
+The plugin's closeBundle
+hook walks and hashes
+
+21
+00:01:11,980 --> 00:01:16,700
+the entire output directory
+after Vite has written the build.
+
+22
+00:01:16,740 --> 00:01:19,410
+One plugin, last in the list.
+
+23
+00:01:19,450 --> 00:01:21,570
+Step two is the signing key.
+
+24
+00:01:21,610 --> 00:01:25,020
+Give the build a signing
+key through the environment,
+
+25
+00:01:25,060 --> 00:01:27,850
+a throwaway key while you evaluate.
+
+26
+00:01:27,890 --> 00:01:31,270
+Let the plugin resolve
+the key from the environment.
+
+27
+00:01:31,310 --> 00:01:32,360
+Now build.
+
+28
+00:01:32,400 --> 00:01:35,770
+Watch the output rather
+than trusting the exit code.
+
+29
+00:01:35,810 --> 00:01:39,590
+The plugin copies the DappFence
+runtime into the output,
+
+30
+00:01:39,630 --> 00:01:42,660
+injects its script tag into the HTML,
+
+31
+00:01:42,700 --> 00:01:45,600
+first in the head before any app code,
+
+32
+00:01:45,640 --> 00:01:48,330
+hashes the files, signs the manifest,
+
+33
+00:01:48,370 --> 00:01:50,280
+and writes it next to them.
+
+34
+00:01:50,320 --> 00:01:53,190
+That script tag carries the configuration,
+
+35
+00:01:53,230 --> 00:01:55,810
+the manifest path, the signature type,
+
+36
+00:01:55,850 --> 00:01:59,990
+and the expected signer
+identity derived from your key.
+
+37
+00:02:00,030 --> 00:02:02,910
+That identity is the trust anchor.
+
+38
+00:02:02,950 --> 00:02:07,920
+Let's look at the manifest itself
+because this file is the contract.
+
+39
+00:02:07,960 --> 00:02:11,840
+File paths, each with its SHA-256 hash,
+
+40
+00:02:11,880 --> 00:02:17,640
+the mode, protected, meaning mismatches
+block rather than just report,
+
+41
+00:02:17,680 --> 00:02:22,170
+and the signature over the whole payload
+with the signer identity beside it.
+
+42
+00:02:22,210 --> 00:02:27,880
+It says, “These exact bytes,
+vouched for by this signer.”
+
+43
+00:02:27,920 --> 00:02:31,430
+That manifest is signed with secp256k1,
+
+44
+00:02:31,470 --> 00:02:34,160
+the Ethereum-compatible signature scheme,
+
+45
+00:02:34,200 --> 00:02:38,070
+so the browser can check
+who vouched for the list.
+
+46
+00:02:38,110 --> 00:02:41,790
+So the served output ends up
+with three kinds of things.
+
+47
+00:02:41,830 --> 00:02:46,960
+Your app files, the DappFence runtime,
+and the signed manifest.
+
+48
+00:02:47,000 --> 00:02:50,990
+Nothing exotic, no special
+server for the basic path.
+
+49
+00:02:51,030 --> 00:02:52,510
+It's a static build.
+
+50
+00:02:52,550 --> 00:02:56,340
+And notably, we don't have
+to rewrite the app to do it.
+
+51
+00:02:56,380 --> 00:03:00,520
+At runtime, a security service
+worker intercepts fetch requests
+
+52
+00:03:00,560 --> 00:03:05,330
+and verifies each file against
+the manifest before execution.
+
+53
+00:03:05,370 --> 00:03:08,410
+If a file doesn't match, it's blocked.
+
+54
+00:03:08,450 --> 00:03:12,560
+Files and manifest deploy
+together as one release.
+
+55
+00:03:12,600 --> 00:03:14,960
+New files against an old manifest
+
+56
+00:03:15,000 --> 00:03:19,560
+is a self-inflicted outage
+with a security warning on top.
+
+57
+00:03:19,600 --> 00:03:24,120
+The plugin also only runs during
+the build, not the dev server.
+
+58
+00:03:24,160 --> 00:03:28,010
+So you test against the real
+build served locally.
+
+59
+00:03:28,050 --> 00:03:29,650
+Load the built app.
+
+60
+00:03:29,690 --> 00:03:33,990
+Reload once so the worker
+controls the page, and check.
+
+61
+00:03:34,030 --> 00:03:37,060
+The security service worker
+is registered, active,
+
+62
+00:03:37,100 --> 00:03:38,940
+and controlling the page.
+
+63
+00:03:38,980 --> 00:03:40,970
+That last part is the one to verify,
+
+64
+00:03:41,010 --> 00:03:44,550
+because a registered worker
+that isn't controlling your page
+
+65
+00:03:44,590 --> 00:03:47,630
+isn't checking your files.
+
+66
+00:03:47,670 --> 00:03:49,210
+Now the part that matters.
+
+67
+00:03:49,250 --> 00:03:52,960
+Evidence in the browser,
+not just a clean build log.
+
+68
+00:03:53,000 --> 00:03:56,600
+The status view reports
+five trusted files,
+
+69
+00:03:56,640 --> 00:03:59,820
+five verifications, zero blocks.
+
+70
+00:03:59,860 --> 00:04:03,970
+Verification is per file,
+so the picture should be surgical.
+
+71
+00:04:04,010 --> 00:04:08,160
+Nothing blocked,
+because everything matches the manifest.
+
+72
+00:04:08,200 --> 00:04:12,240
+The browser fetched files,
+the security worker hashed them,
+
+73
+00:04:12,280 --> 00:04:14,250
+and the hashes matched a manifest
+
+74
+00:04:14,290 --> 00:04:18,330
+whose signature verified
+against the expected signer.
+
+75
+00:04:18,370 --> 00:04:22,570
+The page renders,
+interactions work, requests succeed.
+
+76
+00:04:22,610 --> 00:04:25,420
+No warnings, no blocked files.
+
+77
+00:04:25,460 --> 00:04:28,920
+This quiet state is the success case.
+
+78
+00:04:28,960 --> 00:04:31,390
+It doesn't mean the app logic is correct,
+
+79
+00:04:31,430 --> 00:04:33,190
+or the contracts are safe,
+
+80
+00:04:33,230 --> 00:04:36,640
+or the data coming back
+from an API is truthful.
+
+81
+00:04:36,680 --> 00:04:41,420
+It means the frontend code
+is the frontend code that was signed.
+
+82
+00:04:41,460 --> 00:04:44,370
+And remember the initial trust assumption.
+
+83
+00:04:44,410 --> 00:04:50,080
+The model assumes the initial HTML
+and JavaScript load is trusted.
+
+84
+00:04:50,120 --> 00:04:53,880
+Service workers require
+HTTPS in production.
+
+85
+00:04:53,920 --> 00:04:57,120
+The client layer patches
+service worker registration,
+
+86
+00:04:57,160 --> 00:05:00,560
+and that may need CSP adjustments.
+
+87
+00:05:00,600 --> 00:05:05,120
+Regenerate and redeploy the manifest
+with every frontend change.
+
+88
+00:05:05,160 --> 00:05:06,860
+That's the integration.
+
+89
+00:05:06,900 --> 00:05:08,390
+DappFence.
+
+90
+00:05:08,430 --> 00:05:09,990
+Familiar is fine.
+
+91
+00:05:10,030 --> 00:05:11,960
+Verified is better.
+

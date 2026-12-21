@@ -1,0 +1,91 @@
+0.49 The dApp looks familiar.
+2.43 How would you know if the files behind it had changed?
+5.43 If the frontend is tampered with,
+7.38 it can frame a bad request to look like a routine one.
+11.17 Everything the browser runs arrives as files.
+14.54 And those are exactly the files we want to pin down.
+18.03 There's no reference point,
+19.78 no list of what the files were supposed to be.
+23.00 That's the gap DappFence is built to close.
+26.03 In this video, I'll add DappFence to a Vite dApp, step by step.
+31.02 At build time, the frontend files are hashed with SHA-256,
+36.00 and those hashes go into an integrity manifest.
+39.40 I picked the Vite path because it's a plain static build.
+43.64 You need Node 22 or higher,
+46.08 and a modern browser with service worker and IndexedDB support.
+51.28 Step one. Install the Vite plugin and the core package.
+55.34 The core package is the security framework itself.
+59.54 Service worker registration, fetch interception, manifest verification.
+64.80 Add the plugin to your Vite config, listed last.
+68.32 The plugin's closeBundle hook walks and hashes
+71.98 the entire output directory after Vite has written the build.
+76.74 One plugin, last in the list.
+79.45 Step two is the signing key.
+81.61 Give the build a signing key through the environment,
+85.06 a throwaway key while you evaluate.
+87.89 Let the plugin resolve the key from the environment.
+91.31 Now build.
+92.40 Watch the output rather than trusting the exit code.
+95.81 The plugin copies the DappFence runtime into the output,
+99.63 injects its script tag into the HTML,
+102.70 first in the head before any app code,
+105.64 hashes the files, signs the manifest,
+108.37 and writes it next to them.
+110.32 That script tag carries the configuration,
+113.23 the manifest path, the signature type,
+115.85 and the expected signer identity derived from your key.
+120.03 That identity is the trust anchor.
+122.95 Let's look at the manifest itself because this file is the contract.
+127.96 File paths, each with its SHA-256 hash,
+131.88 the mode, protected, meaning mismatches block rather than just report,
+137.68 and the signature over the whole payload with the signer identity beside it.
+142.21 It says, “These exact bytes, vouched for by this signer.”
+147.92 That manifest is signed with secp256k1,
+151.47 the Ethereum-compatible signature scheme,
+154.20 so the browser can check who vouched for the list.
+158.11 So the served output ends up with three kinds of things.
+161.83 Your app files, the DappFence runtime, and the signed manifest.
+167.00 Nothing exotic, no special server for the basic path.
+171.03 It's a static build.
+172.55 And notably, we don't have to rewrite the app to do it.
+176.38 At runtime, a security service worker intercepts fetch requests
+180.56 and verifies each file against the manifest before execution.
+185.37 If a file doesn't match, it's blocked.
+188.45 Files and manifest deploy together as one release.
+192.60 New files against an old manifest
+195.00 is a self-inflicted outage with a security warning on top.
+199.60 The plugin also only runs during the build, not the dev server.
+204.16 So you test against the real build served locally.
+208.05 Load the built app.
+209.69 Reload once so the worker controls the page, and check.
+214.03 The security service worker is registered, active,
+217.10 and controlling the page.
+218.98 That last part is the one to verify,
+221.01 because a registered worker that isn't controlling your page
+224.59 isn't checking your files.
+227.67 Now the part that matters.
+229.25 Evidence in the browser, not just a clean build log.
+233.00 The status view reports five trusted files,
+236.64 five verifications, zero blocks.
+239.86 Verification is per file, so the picture should be surgical.
+244.01 Nothing blocked, because everything matches the manifest.
+248.20 The browser fetched files, the security worker hashed them,
+252.28 and the hashes matched a manifest
+254.29 whose signature verified against the expected signer.
+258.37 The page renders, interactions work, requests succeed.
+262.61 No warnings, no blocked files.
+265.46 This quiet state is the success case.
+268.96 It doesn't mean the app logic is correct,
+271.43 or the contracts are safe,
+273.23 or the data coming back from an API is truthful.
+276.68 It means the frontend code is the frontend code that was signed.
+281.46 And remember the initial trust assumption.
+284.41 The model assumes the initial HTML and JavaScript load is trusted.
+290.12 Service workers require HTTPS in production.
+293.92 The client layer patches service worker registration,
+297.16 and that may need CSP adjustments.
+300.60 Regenerate and redeploy the manifest with every frontend change.
+305.16 That's the integration.
+306.90 DappFence.
+308.43 Familiar is fine.
+310.03 Verified is better.

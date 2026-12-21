@@ -1,0 +1,367 @@
+[
+ {
+  "id": "intro",
+  "title": "Which code built this request?",
+  "n": 330,
+  "trim": 0,
+  "until": null,
+  "anchors": [],
+  "start": 0,
+  "plate": 0
+ },
+ {
+  "id": "source",
+  "title": "Where the request takes shape",
+  "n": 444,
+  "trim": 0,
+  "until": null,
+  "anchors": [],
+  "start": 330,
+  "plate": 1
+ },
+ {
+  "id": "@brand",
+  "title": "Adding DappFence to a Vite dApp",
+  "n": 153,
+  "trim": 0,
+  "until": null,
+  "anchors": [],
+  "start": 774,
+  "plate": 2
+ },
+ {
+  "id": "@sign",
+  "title": "A fingerprint for each file",
+  "n": 250,
+  "trim": 0,
+  "until": null,
+  "anchors": [],
+  "start": 927,
+  "plate": 3
+ },
+ {
+  "id": "versions",
+  "title": "Vite 7.3.8   \u00b7   Node.js 24.22.3",
+  "n": 355,
+  "trim": 0,
+  "until": null,
+  "anchors": [
+   [
+    4.35,
+    4.65
+   ]
+  ],
+  "start": 1177,
+  "plate": 4
+ },
+ {
+  "id": "install",
+  "title": "Install the plugin and runtime",
+  "n": 409,
+  "trim": 0,
+  "until": null,
+  "anchors": [],
+  "start": 1532,
+  "plate": 5
+ },
+ {
+  "id": "config",
+  "title": "vite.config.js   /   Put the plugin last",
+  "n": 436,
+  "trim": 0,
+  "until": null,
+  "anchors": [
+   [
+    3.7,
+    2.85
+   ],
+   [
+    11.5,
+    9.95
+   ]
+  ],
+  "start": 1941,
+  "plate": 6
+ },
+ {
+  "id": "key",
+  "title": "Set the build-time signing key",
+  "n": 360,
+  "trim": 0,
+  "until": null,
+  "anchors": [],
+  "start": 2377,
+  "plate": 7
+ },
+ {
+  "id": "build",
+  "title": "Build and sign the release",
+  "n": 571,
+  "trim": 0,
+  "until": null,
+  "anchors": [
+   [
+    4.5,
+    4.35
+   ],
+   [
+    8.5,
+    7.6
+   ],
+   [
+    15,
+    10.6
+   ]
+  ],
+  "start": 2737,
+  "plate": 8
+ },
+ {
+  "id": "tag",
+  "title": "Load the runtime before the app",
+  "n": 374,
+  "trim": 0,
+  "until": 13.34,
+  "anchors": [
+   [
+    3.15,
+    5.32
+   ],
+   [
+    5,
+    7.95
+   ],
+   [
+    7.2,
+    10.8
+   ]
+  ],
+  "start": 3308,
+  "plate": 9
+ },
+ {
+  "id": "hashes",
+  "title": "Read the integrity manifest",
+  "n": 442,
+  "trim": 0,
+  "until": null,
+  "anchors": [
+   [
+    5.25,
+    2.04
+   ],
+   [
+    8.4,
+    5
+   ],
+   [
+    10.1,
+    6.96
+   ]
+  ],
+  "start": 3682,
+  "plate": 10
+ },
+ {
+  "id": "signer",
+  "title": "Identify the signer",
+  "n": 309,
+  "trim": 0,
+  "until": null,
+  "anchors": [],
+  "start": 4124,
+  "plate": 11
+ },
+ {
+  "id": "verify",
+  "title": "Verify the signature",
+  "n": 301,
+  "trim": 0,
+  "until": null,
+  "anchors": [],
+  "start": 4433,
+  "plate": 12
+ },
+ {
+  "id": "files",
+  "title": "What goes into dist/?",
+  "n": 273,
+  "trim": 0,
+  "until": null,
+  "anchors": [],
+  "start": 4734,
+  "plate": 13
+ },
+ {
+  "id": "measure",
+  "title": "Runtime + manifest   /   Bytes on disk",
+  "n": 282,
+  "trim": 0,
+  "until": null,
+  "anchors": [],
+  "start": 5007,
+  "plate": 14
+ },
+ {
+  "id": "@runtime",
+  "title": "What runs in the browser?",
+  "n": 360,
+  "trim": 0,
+  "until": null,
+  "anchors": [],
+  "start": 5289,
+  "plate": 15
+ },
+ {
+  "id": "release",
+  "title": "Deploy the complete dist/ folder",
+  "n": 335,
+  "trim": 0,
+  "until": null,
+  "anchors": [
+   [
+    4.15,
+    4.92
+   ]
+  ],
+  "start": 5649,
+  "plate": 16
+ },
+ {
+  "id": "preview",
+  "title": "Serve the built release",
+  "n": 301,
+  "trim": 0,
+  "until": null,
+  "anchors": [
+   [
+    7.94,
+    6.97
+   ]
+  ],
+  "start": 5984,
+  "plate": 17
+ },
+ {
+  "id": "reload",
+  "title": "Reload to hand control to the worker",
+  "n": 102,
+  "trim": 0.45,
+  "until": 4.22,
+  "anchors": [],
+  "start": 6285,
+  "plate": 18
+ },
+ {
+  "id": "worker",
+  "title": "Inspect the active browser session",
+  "n": 443,
+  "trim": 0,
+  "until": null,
+  "anchors": [
+   [
+    2.4,
+    4.19
+   ],
+   [
+    5.46,
+    8.62
+   ]
+  ],
+  "start": 6387,
+  "plate": 19
+ },
+ {
+  "id": "counts",
+  "title": "Read the worker\u2019s status",
+  "n": 364,
+  "trim": 0,
+  "until": null,
+  "anchors": [
+   [
+    5.43,
+    4.44
+   ],
+   [
+    8.04,
+    7.14
+   ],
+   [
+    9.8,
+    9.55
+   ]
+  ],
+  "start": 6830,
+  "plate": 20
+ },
+ {
+  "id": "matches",
+  "title": "Check each file",
+  "n": 244,
+  "trim": 0,
+  "until": null,
+  "anchors": [],
+  "start": 7194,
+  "plate": 21
+ },
+ {
+  "id": "match",
+  "title": "Compare the JavaScript hashes",
+  "n": 306,
+  "trim": 0,
+  "until": null,
+  "anchors": [],
+  "start": 7438,
+  "plate": 22
+ },
+ {
+  "id": "result",
+  "title": "Review a transfer after verification",
+  "n": 318,
+  "trim": 0,
+  "until": null,
+  "anchors": [],
+  "start": 7744,
+  "plate": 23
+ },
+ {
+  "id": "@scope",
+  "title": "What does a match prove?",
+  "n": 378,
+  "trim": 0,
+  "until": null,
+  "anchors": [],
+  "start": 8062,
+  "plate": 24
+ },
+ {
+  "id": "@trust",
+  "title": "What your team still controls",
+  "n": 575,
+  "trim": 0,
+  "until": null,
+  "anchors": [],
+  "start": 8440,
+  "plate": 25
+ },
+ {
+  "id": "@deploy",
+  "title": "Every frontend release",
+  "n": 185,
+  "trim": 0,
+  "until": null,
+  "anchors": [],
+  "start": 9015,
+  "plate": 26
+ },
+ {
+  "id": "@end",
+  "title": "",
+  "n": 201,
+  "trim": 0,
+  "until": null,
+  "anchors": [],
+  "start": 9200,
+  "plate": 27
+ }
+]

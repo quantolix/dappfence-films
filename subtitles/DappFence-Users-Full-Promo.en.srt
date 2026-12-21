@@ -1,0 +1,126 @@
+1
+00:00:00,300 --> 00:00:03,090
+Could you tell if this
+website had been hacked?
+
+2
+00:00:03,130 --> 00:00:06,700
+The same address.
+The same logo. The same design.
+
+3
+00:00:06,740 --> 00:00:08,160
+Everything looks familiar.
+
+4
+00:00:08,200 --> 00:00:11,050
+But what if the code
+behind it has changed?
+
+5
+00:00:11,090 --> 00:00:13,780
+Here on Uniswap, I choose USDC
+
+6
+00:00:13,820 --> 00:00:15,670
+and check how much I'd get.
+
+7
+00:00:15,710 --> 00:00:17,830
+Now imagine the page looks exactly right,
+
+8
+00:00:17,870 --> 00:00:20,820
+but it sends your wallet
+a different request.
+
+9
+00:00:20,860 --> 00:00:24,080
+In 2025, attackers changed the code
+
+10
+00:00:24,120 --> 00:00:27,260
+behind the Safe wallet
+screen used by Bybit.
+
+11
+00:00:27,300 --> 00:00:29,360
+The team saw a routine transfer.
+
+12
+00:00:29,400 --> 00:00:33,100
+What they actually signed gave
+the attackers control of the wallet.
+
+13
+00:00:33,140 --> 00:00:38,200
+The FBI estimates that about one
+and a half billion dollars was stolen.
+
+14
+00:00:38,240 --> 00:00:40,670
+That's why we're building DappFence.
+
+15
+00:00:40,710 --> 00:00:43,650
+It can catch a changed
+file before it runs.
+
+16
+00:00:43,690 --> 00:00:47,270
+On sites that use it, your browser
+sets up the check automatically.
+
+17
+00:00:47,310 --> 00:00:50,250
+That first visit needs to be safe.
+
+18
+00:00:50,290 --> 00:00:52,420
+When you come back, your browser compares
+
+19
+00:00:52,460 --> 00:00:56,560
+each protected file's fingerprint
+with the one the team approved.
+
+20
+00:00:56,600 --> 00:00:59,080
+Watch what happens when one digit changes.
+
+21
+00:00:59,120 --> 00:01:00,510
+See the difference?
+
+22
+00:01:00,550 --> 00:01:03,230
+With blocking on, DappFence stops the file
+
+23
+00:01:03,270 --> 00:01:05,750
+and shows you this warning.
+
+24
+00:01:05,790 --> 00:01:08,120
+Stop. Don't sign anything.
+
+25
+00:01:08,160 --> 00:01:09,820
+Don't connect your wallet.
+
+26
+00:01:09,860 --> 00:01:11,400
+Close the tab.
+
+27
+00:01:11,440 --> 00:01:13,320
+Check the project's official channels
+
+28
+00:01:13,360 --> 00:01:15,910
+using a link you already trust.
+
+29
+00:01:15,950 --> 00:01:16,930
+DappFence.
+

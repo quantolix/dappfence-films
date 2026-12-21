@@ -1,0 +1,172 @@
+[
+ {
+  "id": "intro",
+  "title": "Which code built this request?",
+  "n": 330,
+  "trim": 0,
+  "until": null,
+  "anchors": [],
+  "start": 0,
+  "plate": 0
+ },
+ {
+  "id": "@brand",
+  "title": "Adding DappFence to a Vite dApp",
+  "n": 153,
+  "trim": 0,
+  "until": null,
+  "anchors": [],
+  "start": 330,
+  "plate": 2
+ },
+ {
+  "id": "install",
+  "title": "Install the plugin and runtime",
+  "n": 247,
+  "trim": 0,
+  "until": 10.35,
+  "anchors": [],
+  "start": 483,
+  "plate": 5
+ },
+ {
+  "id": "config",
+  "title": "vite.config.js   /   Put the plugin last",
+  "n": 189,
+  "trim": 1.25,
+  "until": 10.21,
+  "anchors": [],
+  "start": 730,
+  "plate": 6
+ },
+ {
+  "id": "key",
+  "title": "Set the build-time signing key",
+  "n": 258,
+  "trim": 0,
+  "until": 10.48,
+  "anchors": [],
+  "start": 919,
+  "plate": 7
+ },
+ {
+  "id": "build",
+  "title": "Build and sign the release",
+  "n": 234,
+  "trim": 0,
+  "until": 12.52,
+  "anchors": [],
+  "start": 1177,
+  "plate": 8
+ },
+ {
+  "id": "hashes",
+  "title": "Read the integrity manifest",
+  "n": 288,
+  "trim": 0,
+  "until": null,
+  "anchors": [],
+  "start": 1411,
+  "plate": 10
+ },
+ {
+  "id": "measure",
+  "title": "Runtime + manifest   /   Bytes on disk",
+  "n": 282,
+  "trim": 0,
+  "until": null,
+  "anchors": [],
+  "start": 1699,
+  "plate": 14
+ },
+ {
+  "id": "release",
+  "title": "Deploy the complete dist/ folder",
+  "n": 219,
+  "trim": 0,
+  "until": 8.56,
+  "anchors": [],
+  "start": 1981,
+  "plate": 16
+ },
+ {
+  "id": "preview",
+  "title": "Preview the built release",
+  "n": 167,
+  "trim": 0,
+  "until": 8.41,
+  "anchors": [],
+  "start": 2200,
+  "plate": 28
+ },
+ {
+  "id": "reload",
+  "title": "Reload to hand control to the worker",
+  "n": 102,
+  "trim": 0.45,
+  "until": 4.22,
+  "anchors": [],
+  "start": 2367,
+  "plate": 18
+ },
+ {
+  "id": "worker",
+  "title": "Inspect the active browser session",
+  "n": 178,
+  "trim": 0,
+  "until": 8.83,
+  "anchors": [],
+  "start": 2469,
+  "plate": 19
+ },
+ {
+  "id": "counts",
+  "title": "Read the worker\u2019s status",
+  "n": 208,
+  "trim": 2.53,
+  "until": 12.28,
+  "anchors": [],
+  "start": 2647,
+  "plate": 20
+ },
+ {
+  "id": "match",
+  "title": "Compare the JavaScript hashes",
+  "n": 306,
+  "trim": 0,
+  "until": null,
+  "anchors": [],
+  "start": 2855,
+  "plate": 22
+ },
+ {
+  "id": "result",
+  "title": "Review a transfer after verification",
+  "n": 222,
+  "trim": 0,
+  "until": null,
+  "anchors": [],
+  "start": 3161,
+  "plate": 23
+ },
+ {
+  "id": "@first",
+  "title": "Trust starts on the first visit",
+  "n": 168,
+  "trim": 0,
+  "until": null,
+  "anchors": [],
+  "start": 3383,
+  "plate": 29
+ },
+ {
+  "id": "@end",
+  "title": "",
+  "n": 201,
+  "trim": 0,
+  "until": null,
+  "anchors": [],
+  "start": 3551,
+  "plate": 27
+ }
+]

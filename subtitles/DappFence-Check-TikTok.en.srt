@@ -1,0 +1,76 @@
+1
+00:00:00,490 --> 00:00:02,390
+The dApp looks familiar.
+
+2
+00:00:02,430 --> 00:00:05,313
+How would you know
+if the files behind it had changed?
+
+3
+00:00:05,617 --> 00:00:07,207
+Load the built app.
+
+4
+00:00:07,247 --> 00:00:11,557
+Reload once so the worker
+controls the page, and check.
+
+5
+00:00:11,597 --> 00:00:14,627
+The security service worker
+is registered, active,
+
+6
+00:00:14,667 --> 00:00:16,497
+and controlling the page.
+
+7
+00:00:16,537 --> 00:00:20,137
+The status view reports
+five trusted files,
+
+8
+00:00:20,177 --> 00:00:23,557
+five verifications, zero blocks.
+
+9
+00:00:23,597 --> 00:00:27,637
+The browser fetched files,
+the security worker hashed them,
+
+10
+00:00:27,677 --> 00:00:29,647
+and the hashes matched a manifest
+
+11
+00:00:29,687 --> 00:00:33,727
+whose signature verified
+against the expected signer.
+
+12
+00:00:33,767 --> 00:00:37,967
+The page renders,
+interactions work, requests succeed.
+
+13
+00:00:38,007 --> 00:00:41,027
+No warnings, no blocked files.
+
+14
+00:00:41,067 --> 00:00:46,727
+The model assumes the initial HTML
+and JavaScript load is trusted.
+
+15
+00:00:46,767 --> 00:00:48,257
+DappFence.
+
+16
+00:00:48,297 --> 00:00:49,857
+Familiar is fine.
+
+17
+00:00:49,897 --> 00:00:51,827
+Verified is better.
+

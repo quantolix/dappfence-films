@@ -1,0 +1,17 @@
+0.490 The dApp looks familiar.
+2.430 How would you know if the files behind it had changed?
+5.617 Load the built app.
+7.247 Reload once so the worker controls the page, and check.
+11.597 The security service worker is registered, active,
+14.667 and controlling the page.
+16.537 The status view reports five trusted files,
+20.177 five verifications, zero blocks.
+23.597 The browser fetched files, the security worker hashed them,
+27.677 and the hashes matched a manifest
+29.687 whose signature verified against the expected signer.
+33.767 The page renders, interactions work, requests succeed.
+38.007 No warnings, no blocked files.
+41.067 The model assumes the initial HTML and JavaScript load is trusted.
+46.767 DappFence.
+48.297 Familiar is fine.
+49.897 Verified is better.

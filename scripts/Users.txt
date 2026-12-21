@@ -1,0 +1,29 @@
+0.30 Could you tell if this website had been hacked?
+3.13 The same address. The same logo. The same design.
+6.74 Everything looks familiar.
+8.20 But what if the code behind it has changed?
+11.09 Here on Uniswap, I choose USDC
+13.82 and check how much I'd get.
+15.71 Now imagine the page looks exactly right,
+17.87 but it sends your wallet a different request.
+20.86 In 2025, attackers changed the code
+24.12 behind the Safe wallet screen used by Bybit.
+27.30 The team saw a routine transfer.
+29.40 What they actually signed gave the attackers control of the wallet.
+33.14 The FBI estimates that about one and a half billion dollars was stolen.
+38.24 That's why we're building DappFence.
+40.71 It can catch a changed file before it runs.
+43.69 On sites that use it, your browser sets up the check automatically.
+47.31 That first visit needs to be safe.
+50.29 When you come back, your browser compares
+52.46 each protected file's fingerprint with the one the team approved.
+56.60 Watch what happens when one digit changes.
+59.12 See the difference?
+60.55 With blocking on, DappFence stops the file
+63.27 and shows you this warning.
+65.79 Stop. Don't sign anything.
+68.16 Don't connect your wallet.
+69.86 Close the tab.
+71.44 Check the project's official channels
+73.36 using a link you already trust.
+75.95 DappFence.

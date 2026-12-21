@@ -1,0 +1,24 @@
+0.300 Could you tell if this website had been hacked?
+3.130 The same address. The same logo. The same design.
+6.740 Everything looks familiar.
+8.200 But what if the code behind it has changed?
+11.090 Here on Uniswap, I choose USDC
+13.820 and check how much I'd get.
+15.710 Now imagine the page looks exactly right,
+17.870 but it sends your wallet a different request.
+20.707 That's why we're building DappFence.
+23.177 It can catch a changed file before it runs.
+26.157 On sites that use it, your browser sets up the check automatically.
+29.777 That first visit needs to be safe.
+32.757 When you come back, your browser compares
+34.927 each protected file's fingerprint with the one the team approved.
+39.067 Watch what happens when one digit changes.
+41.587 See the difference?
+43.017 With blocking on, DappFence stops the file
+45.737 and shows you this warning.
+48.257 Stop. Don't sign anything.
+50.627 Don't connect your wallet.
+52.327 Close the tab.
+53.907 Check the project's official channels
+55.827 using a link you already trust.
+58.417 DappFence.

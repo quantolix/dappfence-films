@@ -1,0 +1,38 @@
+0.49 The dApp looks familiar.
+2.43 How would you know if the files behind it had changed?
+5.43 If the frontend is tampered with,
+7.38 it can frame a bad request to look like a routine one.
+11.23 In this video, I'll add DappFence to a Vite dApp, step by step.
+16.40 Step one. Install the Vite plugin and the core package.
+20.40 The core package is the security framework itself.
+24.51 Add the plugin to your Vite config, listed last.
+27.93 One plugin, last in the list.
+30.79 Step two is the signing key.
+33.12 Give the build a signing key through the environment,
+36.38 a throwaway key while you evaluate.
+39.30 Now build.
+40.55 So the files are hashed, the script tag is injected first,
+44.94 and the manifest is signed.
+47.14 File paths, each with its SHA-256 hash,
+51.04 the mode, protected, meaning mismatches block rather than just report.
+56.66 Nothing exotic, no special server for the basic path.
+60.77 It's a static build.
+62.29 And notably, we don't have to rewrite the app to do it.
+66.16 Deploy files and manifest together.
+69.05 Regenerate and redeploy the manifest with every frontend change.
+73.63 So you test against the real build served locally.
+77.45 Load the built app.
+79.08 Reload once so the worker controls the page, and check.
+83.43 The security service worker is registered, active,
+86.50 and controlling the page.
+88.37 The status view reports five trusted files,
+92.01 five verifications, zero blocks.
+95.43 The browser fetched files, the security worker hashed them,
+99.51 and the hashes matched a manifest
+101.52 whose signature verified against the expected signer.
+105.60 The page renders, interactions work, requests succeed.
+109.84 No warnings, no blocked files.
+112.90 The model assumes the initial HTML and JavaScript load is trusted.
+118.60 DappFence.
+120.13 Familiar is fine.
+121.73 Verified is better.

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width">
+    <link rel="icon" href="data:,">
+    <title>Harbor · Transfer builder</title>
+    <link rel="stylesheet" href="/style.css">
+    <script type="module" src="/main.js"></script>
+  </head>
+  <body>
+    <nav><b><svg viewBox="0 0 40 40" width="42"><path fill="#088d97" d="M2 27L23 1v26zM26 9l11 18H26zM1 30h38l-7 8H9z"/></svg>Harbor</b><span>Transfer builder</span></nav>
+    <main>
+      <section>
+        <header><h1>New transfer</h1><small>Ethereum</small></header>
+        <label>Recipient<select id="recipient">
+          <option>Design fund</option>
+          <option>Community fund</option>
+          <option>Research fund</option>
+        </select></label>
+        <label>Amount<div class="row"><input id="amount" type="number" min="1" value="10"><b><i>$</i> USDC</b></div></label>
+        <button id="review">Review transfer <span>→</span></button>
+      </section>
+      <section id="panel">
+        <div id="empty"><div class="waves">→</div><h2>Transfer preview</h2><p>Choose a recipient and amount,<br>then review the request.</p></div>
+        <article hidden>
+          <header><h2>Request details</h2><small>ERC-20</small></header>
+          <h3 id="value"></h3><p id="to"></p>
+          <hr><p>Method</p><code>transfer(address, uint256)</code>
+          <p>Call data</p><code id="data"></code>
+        </article>
+      </section>
+    </main>
+  </body>
+</html>

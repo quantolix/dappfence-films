@@ -1,0 +1,31 @@
+# Authentication and local work
+.env
+.env.*
+*.pem
+*.key
+*secret*
+*profile*
+*speaker*
+*reference*.wav
+*.onnx
+*.ckpt
+*.safetensors
+*.pt
+*.wav
+*.log
+*.pyc
+__pycache__/
+node_modules
+.venv/
+.DS_Store
+# Finished films and regenerated media
+/masters/
+/build/
+production/*/public/program.m4a
+production/developers/*-body.mp4
+production/developers/art.mp4
+production/developers/harbor/dist/
+production/developers/harbor/releases/
+production/developers/studio/bundle.js
+production/developers/capture.cjs
+production/dappfence/

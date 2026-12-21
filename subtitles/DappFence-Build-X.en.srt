@@ -1,0 +1,94 @@
+1
+00:00:00,490 --> 00:00:02,390
+The dApp looks familiar.
+
+2
+00:00:02,430 --> 00:00:05,313
+How would you know
+if the files behind it had changed?
+
+3
+00:00:05,437 --> 00:00:08,767
+Everything the browser
+runs arrives as files.
+
+4
+00:00:08,807 --> 00:00:12,257
+And those are exactly
+the files we want to pin down.
+
+5
+00:00:12,297 --> 00:00:14,007
+There's no reference point,
+
+6
+00:00:14,047 --> 00:00:17,227
+no list of what the files
+were supposed to be.
+
+7
+00:00:17,267 --> 00:00:19,813
+That's the gap DappFence
+is built to close.
+
+8
+00:00:19,843 --> 00:00:20,893
+Now build.
+
+9
+00:00:20,933 --> 00:00:24,303
+Watch the output rather
+than trusting the exit code.
+
+10
+00:00:24,343 --> 00:00:28,123
+The plugin copies the DappFence
+runtime into the output,
+
+11
+00:00:28,163 --> 00:00:31,193
+injects its script tag into the HTML,
+
+12
+00:00:31,233 --> 00:00:34,133
+first in the head before any app code,
+
+13
+00:00:34,173 --> 00:00:36,863
+hashes the files, signs the manifest,
+
+14
+00:00:36,903 --> 00:00:38,647
+and writes it next to them.
+
+15
+00:00:38,713 --> 00:00:42,853
+At runtime, a security service
+worker intercepts fetch requests
+
+16
+00:00:42,893 --> 00:00:47,663
+and verifies each file against
+the manifest before execution.
+
+17
+00:00:47,703 --> 00:00:50,743
+If a file doesn't match, it's blocked.
+
+18
+00:00:50,783 --> 00:00:54,647
+Files and manifest deploy
+together as one release.
+
+19
+00:00:54,900 --> 00:00:56,390
+DappFence.
+
+20
+00:00:56,430 --> 00:00:57,990
+Familiar is fine.
+
+21
+00:00:58,030 --> 00:00:59,960
+Verified is better.
+

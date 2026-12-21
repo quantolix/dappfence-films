@@ -1,0 +1,21 @@
+0.490 The dApp looks familiar.
+2.430 How would you know if the files behind it had changed?
+5.437 Everything the browser runs arrives as files.
+8.807 And those are exactly the files we want to pin down.
+12.297 There's no reference point,
+14.047 no list of what the files were supposed to be.
+17.267 That's the gap DappFence is built to close.
+19.843 Now build.
+20.933 Watch the output rather than trusting the exit code.
+24.343 The plugin copies the DappFence runtime into the output,
+28.163 injects its script tag into the HTML,
+31.233 first in the head before any app code,
+34.173 hashes the files, signs the manifest,
+36.903 and writes it next to them.
+38.713 At runtime, a security service worker intercepts fetch requests
+42.893 and verifies each file against the manifest before execution.
+47.703 If a file doesn't match, it's blocked.
+50.783 Files and manifest deploy together as one release.
+54.900 DappFence.
+56.430 Familiar is fine.
+58.030 Verified is better.
