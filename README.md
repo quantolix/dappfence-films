@@ -1,53 +1,149 @@
-# DappFence films
+# DappFence Films: Verifiable Web Frontends
 
-How can someone trust the code behind a familiar interface? This project follows that question from a swap screen to the files a team signs and the checks a browser performs. It contains the English film edits produced for Coinspect Security, the demonstration app and the tools to make new cuts.
+Source code, screen recordings, and English narration for three films about
+[Coinspect’s DappFence](https://github.com/coinspect/dappfence). Run the Vite example from
+the developer walkthrough, inspect what the browser verified, or render your own cut.
 
-| Approved master | Length | Social edit | X + TikTok |
-| --- | ---: | --- | ---: |
-| [Users Full Promo](scripts/Users.txt) | 1:20 | Users · Spot a changed file and respond to a warning | 1:03 |
-| [Developer Walkthrough](scripts/Build.txt) | 5:13 | Build · Follow a Vite release through signing | 1:01 |
-| [Developer Quickstart](scripts/Check.txt) | 2:05 | Check · Confirm browser control and a hash match | 0:53 |
+## The Problem
 
-**Reading or listening?** Each [English script](scripts/) starts its cues in seconds. [SRTs](subtitles/) and [stereo mixes](audio/) have the same base names as their films. The abbreviated labels Build and Check identify two edits of the same developer integration.
+A transfer screen can show the right amount and the right recipient while the code behind it
+builds a different request. How can you tell whether the browser received the files the team
+shipped?
 
-## Make a cut
+DappFence checks protected files against a signed integrity manifest. The films follow that check
+from the developer’s build to the warning a user sees when a file changes.
 
-Use Python 3.12, FFmpeg with libx264 and AAC, ffprobe and GNU Make. The recorded pipeline ran on Debian 13. The source tree includes the camera media. If starting from the two archive sets, extract Editor and Takes into one directory.
+[![The site’s developers sign a manifest listing each file’s fingerprint. The browser checks the received file against that list.](docs/images/fingerprints.jpg)](production/users/public/comparison.mp4)
 
-```sh
+## What the Films Cover
+
+| Film | Length | Follow along | English materials |
+| --- | ---: | --- | --- |
+| **Users** | 1:20 | Recognize an integrity warning and check the project’s official channels. | [Script](scripts/Users.txt) · [Subtitles](subtitles/DappFence-Users-Full-Promo.en.srt) · [Audio](audio/DappFence-Users-Full-Promo.m4a) |
+| **Developer Walkthrough** | 5:13 | Add DappFence to a Vite app, sign the build, and deploy the files together. | [Script](scripts/Build.txt) · [Subtitles](subtitles/DappFence-Developer-Walkthrough.en.srt) · [Audio](audio/DappFence-Developer-Walkthrough.m4a) |
+| **Developer Quickstart** | 2:05 | Check which service worker controls the page and compare the JavaScript hashes. | [Script](scripts/Check.txt) · [Subtitles](subtitles/DappFence-Developer-Quickstart.en.srt) · [Audio](audio/DappFence-Developer-Quickstart.m4a) |
+
+Each film has two shorter edits for [X and TikTok](docs/EDITS.md). The landscape and portrait
+versions share the same narration. Each portrait shot follows the relevant part of the screen.
+
+## Quick Start
+
+### Run the Vite Example
+
+Use Node.js 24, npm, and OpenSSL. The [Harbor example](production/developers/harbor) builds
+an ERC-20 transfer request locally. It never connects to a wallet or broadcasts a transaction.
+
+```bash
+git clone https://github.com/GitBodda/dappfence-films.git
+cd dappfence-films/production/developers/harbor
+npm ci
+
+# Generate a disposable signing key for this build only.
+DAPPFENCE_SECRET_KEY="$(openssl rand -hex 32)" npm run build
+npx --no-install dappfence-manifest verify dist/integrity-manifest.json
+npm run preview -- --host 127.0.0.1 --port 4173 --strictPort
+```
+
+Open [the built page](http://127.0.0.1:4173/index.html). Wait for the service worker to
+register, then reload once. In the browser console, check who controls the page before
+inspecting the verification results.
+
+```js
+await navigator.serviceWorker.ready
+navigator.serviceWorker.controller?.scriptURL
+
+const report = await fetch('/sw-api/status').then(response => response.json())
+console.table(report.stats)
+console.table(report.verificationResults)
+```
+
+In the recorded session, five protected files passed verification and none were blocked.
+Request counts can change as you navigate or reload. If the controller is missing, reload the
+built page before reading the report. See the [full integration steps](production/developers/REPRODUCTION.md)
+to start from an unconfigured app.
+
+### Render a Scene
+
+From the repository root, use GNU Make and FFmpeg to try the fingerprint comparison with
+the finished soundtrack. This command needs no browser or voice service.
+
+```bash
+make preview
+# Open build/fingerprints.mp4
+```
+
+## Repository Structure
+
+```text
+dappfence-films/
+├── production/
+│   ├── users/           # Swap recording, incident timeline, warning and closing scenes
+│   └── developers/      # Vite app, recording tools, workspace footage and both edits
+├── social/              # Cut points, portrait framing and subtitle generation
+├── audio/               # Finished stereo soundtracks
+├── scripts/             # English narration with cue times in seconds
+├── subtitles/           # Nine English SRT files
+├── assets/              # DappFence artwork, fonts and notices
+├── docs/                # Production notes, edit index and review results
+├── tests/               # Timing, media and source checks
+├── BRAND.md             # Visual, motion and audio guidelines
+└── Makefile
+```
+
+## Development
+
+Use Python 3.12, FFmpeg with libx264 and AAC, ffprobe, Node.js 24, npm, and Chromium.
+The [production guide](docs/PRODUCTION.md) explains which assets are editable and which
+scenes use finished footage.
+
+```bash
 python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements.txt
 make test
-```
 
-If you have the three approved MP4s, copy them into a new masters/ folder with the names below. To generate the pictures from source instead, run **make deps** and **make masters** first with Node 24, npm and Chromium installed. See [Production](docs/PRODUCTION.md) for render settings, the approved Users inserts and how to switch to editable artwork.
+# Build the three full-length films from the source projects.
+make deps
+make masters
 
-```text
-masters/DappFence-Users-Full-Promo.mp4
-masters/DappFence-Developer-Walkthrough.mp4
-masters/DappFence-Developer-Quickstart.mp4
-```
-
-```sh
+# Render six social videos and regenerate all nine subtitle files.
 make social
 make test
 ```
 
-The six MP4s appear under build/. To change one shot, edit [the frame ranges](social/cuts.json) and the corresponding [portrait layout](social/portrait.py). Then render just that pair.
+If you already have the three [original MP4s](docs/EDITS.md), put them in `masters/` and
+skip `make deps` and `make masters`. Social renders go to `build/`. Set `BROWSER` to the
+path of your Chromium executable if it differs from `/usr/bin/chromium`.
 
-```sh
-make captions audio
-python social/render.py landscape Build
-python social/render.py portrait Build
-```
+## How It Works
 
-## Find the source
+1. The [Vite plugin](https://github.com/coinspect/dappfence/tree/main/packages/vite)
+   runs after Vite writes the application files. It adds the runtime and signs the manifest.
+2. The [manifest tools](https://github.com/coinspect/dappfence/tree/main/packages/manifest-tools)
+   let you verify the signature and inspect the signer before deployment.
+3. The [browser runtime](https://github.com/coinspect/dappfence/tree/main/packages/dappfence)
+   checks protected files against the signed manifest. With blocking enabled, a mismatch
+   stops the file and triggers a warning.
 
-- [Visual and audio direction](BRAND.md) covers layout, color, type, camera moves, speech and delivery.
-- [Users](production/users/) contains the Remotion scenes, native pointer capture, timing maps and the three approved finishing inserts.
-- [Developers](production/developers/) includes the Remotion graphics, original workspace takes, browser queries, frame timelines and [working Harbor project](production/developers/harbor/).
-- [Reproduce the integration](production/developers/REPRODUCTION.md) walks through the recorded Vite build, signing and browser session.
-- [Production notes](docs/PRODUCTION.md) explain the capture and the edit. [Review](docs/REVIEW.md) records checks, remaining limits and media references.
+The films use [Coinspect’s local example](https://github.com/coinspect/dappfence/tree/main/packages/test-app)
+for the warning. The Uniswap recording illustrates a familiar interface. The warning comes
+from a separate application.
 
-The project uses finished audio. No speaker model, cloning reference, voice profile or private credentials are included. To revise narration, supply an authorized new performance and update the timing. See [Notices](NOTICE.md) for reuse and dependencies.
+## Security Considerations
+
+-   **First load.** The initial HTML and JavaScript must come from a trusted source.
+-   **Signing keys.** Protect the signing key. Compare the reported signer with the public
+    identity your team expects.
+-   **Deployment.** Publish the files and manifest as one release. Use HTTPS outside local
+    development.
+-   **Scope.** A match tells you which frontend bytes the browser received. It cannot establish
+    that a contract is safe or that a payment is the one a user intended.
+
+[GitBodda](https://github.com/GitBodda) maintains this companion repository. For the
+security software, current release status, and integration documentation, see
+[coinspect/dappfence](https://github.com/coinspect/dappfence).
+
+## License
+
+The production code and technical documentation are available under the [MIT License](LICENSE).
+See [Notices](NOTICE.md) for recordings, artwork, fonts, and third-party software.

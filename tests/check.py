@@ -1,7 +1,7 @@
 """Run with Python and ffprobe. Validate source timing, optional renders, and release hygiene."""
 
 from pathlib import Path
-import subprocess, json, re, hashlib
+import subprocess, json, re
 
 R = Path(__file__).resolve().parents[1]
 spec = json.loads((R / "social/cuts.json").read_text())
@@ -87,7 +87,7 @@ if (R / ".git").exists():
         p = R / path
         assert not p.is_symlink()
         assert not re.search(
-            r"(^|/)(\.env|node_modules|masters|build)/|\.(onnx|pt|safetensors|ckpt|wav|key|pem)$",
+            r"(^|/)(\.env(\.|$)|node_modules/|masters/|build/)|\.(onnx|pt|pth|safetensors|ckpt|wav|key|pem|pkl|npz)$",
             path,
             re.I,
         ), path
@@ -108,4 +108,11 @@ if (R / ".git").exists():
                 r"-----BEGIN [A-Z ]*PRIVATE KEY|gh[pousr]_[a-zA-Z0-9]{30,}|SECRET_KEY=[0-9a-f]{64}",
                 p.read_text(),
             ), path
+for doc in [R / "README.md", R / "NOTICE.md", *sorted((R / "docs").glob("*.md"))]:
+    for href in re.findall(r"\]\(([^\s)]+)\)", doc.read_text()):
+        if href.startswith(("https://", "http://", "#")):
+            continue
+        dest = (doc.parent / href.split("#", 1)[0]).resolve()
+        assert dest.is_relative_to(R) and dest.exists(), (doc.name, href)
+
 print("All checks passed")

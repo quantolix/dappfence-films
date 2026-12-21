@@ -1,0 +1,13 @@
+* text=auto
+*.srt text eol=lf
+*.sh text eol=lf
+*.svg text eol=lf
+*.mp4 binary
+*.m4a binary
+*.png binary
+*.jpg binary
+*.ttf binary
+*.woff2 binary
+**/package-lock.json linguist-generated=true
+production/developers/art.json linguist-generated=true
+production/users/amplitude.json linguist-generated=true

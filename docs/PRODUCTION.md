@@ -6,7 +6,7 @@ Use 30 fps and 48 kHz stereo throughout. Each picture frame spans exactly 1,600 
 
 ## Master edits
 
-The first route in the README uses the approved files directly. It is the route used for the six releases. A second route renders the long compositions from the source directories. Use a clean working copy. Rendering masters writes to masters/ and can replace existing copies. Keep approved files separately. Set BROWSER to an installed Chromium executable if it differs from /usr/bin/chromium. The pinned Remotion version is 4.0.550 with React 19.2.4. FFmpeg was 7.1.5. npm ci uses the lockfiles in each source directory.
+The six released edits use the approved MP4s directly. To work from the source footage instead, run `make deps` and `make masters`. Use a clean working copy. Rendering masters writes to masters/ and can replace existing copies. Keep approved files separately. Set BROWSER to an installed Chromium executable if it differs from /usr/bin/chromium. The pinned Remotion version is 4.0.550 with React 19.2.4. FFmpeg was 7.1.5. npm ci uses the lockfiles in each source directory.
 
 ### Users
 

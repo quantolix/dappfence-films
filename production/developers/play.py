@@ -9,14 +9,11 @@ import warnings
 
 warnings.filterwarnings("ignore", category=DeprecationWarning)
 assert cut in ("long", "short")
-proof = False
-mode = "short" if proof else cut
+mode = cut
 edit = json.load(open(mode + ".json"))
-if proof:
-    edit = edit[:2]
 plates = json.load(open("art.json"))
 starts = np.cumsum([0] + [p["length"] for p in plates])[:-1]
-src = "proofart.mp4" if proof else "art.mp4"
+src = "art.mp4"
 
 
 def read(path, start=0, n=None):
@@ -207,22 +204,6 @@ def annotate(base, id, t, dur):
         bg = out[y // d : (y + H) // d, x // d : (x + W) // d]
         alpha = alpha * a
         bg[:] = np.rint(bg * (1 - alpha) + color * alpha).astype(np.uint8)
-
-
-def report_frame(id):
-    base = to420(next(read("proofart.mp4", 10, 1)))
-    path = "raw/" + id + ".mp4"
-    end = json.load(open("raw/" + id + ".json"))["end"]
-    overlay(base, at(to420(next(read(path, round((end - 0.88) * 45), 1))), 1596, 900))
-    annotate(base, id, 12, 15)
-    cv2.imwrite(
-        "checks/test-" + id + ".jpg",
-        cv2.resize(
-            cv2.cvtColor(base, cv2.COLOR_YUV2BGR_I420),
-            (768, 432),
-            interpolation=cv2.INTER_AREA,
-        ),
-    )
 
 
 def sequence():
