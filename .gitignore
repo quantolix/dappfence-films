@@ -29,3 +29,9 @@ production/developers/harbor/releases/
 production/developers/studio/bundle.js
 production/developers/capture.cjs
 production/dappfence/
+
+# Local audio sessions and voice assets
+*.pth
+*.pkl
+*.npz
+*.prproj

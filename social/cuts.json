@@ -1,5 +1,5 @@
 {
- "Users": {"source":"DappFence-Users-Full-Promo","ranges":[[0,615],[1141,2411]], "label":"USER SAFETY"},
+ "Users": {"repairName":true,"source":"DappFence-Users-Full-Promo","ranges":[[0,615],[1141,2411]], "label":"USER SAFETY"},
  "Build": {"source":"DappFence-Developer-Walkthrough","ranges":[[0,160],[332,767],[2739,3304],[5290,5770],[9200,9401]],"label":"VITE BUILD"},
  "Check": {"source":"DappFence-Developer-Quickstart","ranges":[[0,160],[2315,3752]],"label":"BROWSER CHECK"}
 }

@@ -12,6 +12,18 @@ Both versions of each cut use identical AAC audio. All six files passed a full F
 
 All nine SRTs have sequential cues, no overlap, at most two lines per cue and matching English script text. The full films use 29, 91 and 38 cues. Remotion stills tested both source projects. The platform renders used the approved masters. Rebuilding the original films from the separate source branch may change antialiasing, encoding and transitions. Only the supplied masters are the exact approved versions.
 
+## Audio and editing handoff
+
+All twelve FLACs decoded at 48 kHz. Each mono dialogue and stereo music pair spans
+exactly 1,600 samples per picture frame. Six pairs cover nine edits. The stereo program
+WAVs from `make audio` matched their earlier checksums after the stem export was added.
+Spot listening covered the Users name edits and developer dialogue. See the
+[restoration notes](../VOICE.md) for differences from the released sound.
+
+The [handoff tool](../tools/handoff.py) ran on all nine MP4s. Each picture stream matched
+the input video stream by SHA-256. Both WAV lengths and each SRT were checked. Import
+inside Adobe Premiere Pro remains untested.
+
 ## Sources
 
 - [DappFence](https://github.com/coinspect/dappfence) and the official local warning example

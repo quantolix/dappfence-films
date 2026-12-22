@@ -38,7 +38,7 @@ Use a cool light field, a soft highlight and thin moving wave lines. Glass surfa
 ## Motion and sound
 
 - Use frame-driven quintic easing in the workspace and a cosine ease for portrait reframing. A change of focus should follow real movement. Allow eight frames for a scene transition. Fade the prior portrait heading before introducing the next one. Use a brief light wash at a time jump. Avoid extending a scene by looping.
-- The speaker and the interface share one clock. Work at 1,600 audio samples per video frame. Match the program near −19 LUFS stereo, at 48 kHz. Keep the score and effects under the words. Use the finished program tracks or record a new authorized performance. Speaker references, voice profiles and model data stay outside the project.
+- The speaker and the interface share one clock. Work at 1,600 audio samples per video frame. Match the program near −19 LUFS stereo, at 48 kHz. Keep the score and effects under the words. Use the program tracks, the separate [editing stems](VOICE.md) or a new authorized performance. Pronounce DappFence as “Dapp Fence” in two syllables. Speaker references, voice profiles and model data stay outside the project.
 - Deliver H.264 and stereo AAC in a fast-start MP4. Provide English sidecar SRTs. Keep graphics focused on decisions and evidence. Do not burn transcripts into the picture.
 
 ## Accuracy checklist

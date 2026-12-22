@@ -5,16 +5,19 @@ BROWSER ?= /usr/bin/chromium
 help:
 	@printf '%s\n' 'make preview   Render the fingerprint scene with FFmpeg' \
 		'make test      Check all nine scripts, audio mixes and captions' \
+		'make stems     Recut dialogue and music for X and TikTok' \
 		'make deps      Install the two Remotion packages with npm ci' \
 		'make masters   Rebuild the three source films in masters/' \
 		'make social    Create all six short edits from masters/'
 
-.PHONY: social captions test audio x tiktok deps masters users developers
+.PHONY: social captions test audio stems x tiktok deps masters users developers
 social: captions x tiktok
 captions:
 	$(PYTHON) social/captions.py
 audio:
 	$(PYTHON) social/prepare.py
+stems:
+	$(PYTHON) social/prepare.py --stems
 x: audio
 	$(PYTHON) social/render.py landscape
 tiktok: audio

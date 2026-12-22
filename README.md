@@ -28,10 +28,11 @@ versions share the same narration. Each portrait shot follows the relevant part 
 
 ### Can I rebuild the films with the original narration?
 
-Yes. Each [soundtrack](audio/) contains the existing narration, music, and effects in one stereo
-mix. You can change the picture and keep that audio. Changing a script or subtitle does not
-generate speech. For new lines, supply a new recording or an authorized replacement mix.
-The repository includes neither isolated speech tracks nor a voice model.
+Yes. Use the [stereo soundtracks](audio/) for the released audio. To edit the mix, download
+[dialogue](audio/dialogue/) and [music with effects](audio/beds/) separately. Each pair
+starts at frame zero. [VOICE.md](VOICE.md) maps every track to its film, explains the
+restored Users ending and includes a brief for new recordings. New lines require an
+authorized performance. The private voice model is excluded.
 
 The Users film includes three finished video segments. See the [frame ranges and editing
 options](docs/PRODUCTION.md#users) before changing the comparison, warning, or closing shot.
@@ -82,6 +83,19 @@ make preview
 # Open build/fingerprints.mp4
 ```
 
+### Edit with a coding assistant
+
+Open the checkout in Codex or Claude Code. [AGENTS.md](AGENTS.md) maps the films to
+their source files. [CLAUDE.md](CLAUDE.md) imports the same guide. Try this first.
+
+```text
+Read AGENTS.md and check which media are present. Show me how to edit the
+Developer Walkthrough and wait for my instructions before changing anything.
+```
+
+For a traditional timeline, [prepare a Premiere Pro handoff](docs/PRODUCTION.md#premiere-pro)
+with a silent video, two WAVs, the timed script and optional subtitles.
+
 ## Repository Structure
 
 ```text
@@ -90,11 +104,14 @@ dappfence-films/
 │   ├── users/           # Swap recording, incident timeline, warning and closing scenes
 │   └── developers/      # Vite app, recording tools, workspace footage and both edits
 ├── social/              # Cut points, portrait framing and subtitle generation
-├── audio/               # Finished stereo soundtracks
+├── audio/               # Stereo programs, dialogue and music with effects
 ├── scripts/             # English narration with cue times in seconds
 ├── subtitles/           # Nine English SRT files
 ├── assets/              # DappFence artwork, fonts and notices
 ├── docs/                # Production notes, edit index and review results
+├── tools/               # Premiere Pro media handoff
+├── VOICE.md             # Track downloads, pronunciation and recording direction
+├── AGENTS.md            # Editing instructions for coding assistants
 ├── tests/               # Timing, media and source checks
 ├── BRAND.md             # Visual, motion and audio guidelines
 └── Makefile

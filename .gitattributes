@@ -11,3 +11,5 @@
 **/package-lock.json linguist-generated=true
 production/developers/art.json linguist-generated=true
 production/users/amplitude.json linguist-generated=true
+
+*.flac binary

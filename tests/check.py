@@ -15,6 +15,15 @@ def probe(file):
     )["streams"]
 
 
+def check_stems(key, frames):
+    for folder, channels in [("dialogue", 1), ("beds", 2)]:
+        path = R / "audio" / folder / f"{key}.flac"
+        (a,) = probe(path)
+        assert a["codec_name"] == "flac" and a["channels"] == channels, path
+        assert a["time_base"] == "1/48000" and a["duration_ts"] == frames * 1600, path
+        assert a["sample_fmt"] == "s16", path
+
+
 def ms(time):
     h, m, s, f = map(int, re.split(r"[:,]", time))
     return ((h * 60 + m) * 60 + s) * 1000 + f
@@ -59,9 +68,11 @@ def check(name, frames, size, media_dir, script):
 for k, total in [("Users", 2411), ("Build", 9401), ("Check", 3752)]:
     src = spec[k]["source"]
     check(src, total, [1920, 1080], "masters", k)
+    check_stems(k, total)
     intervals = spec[k]["ranges"]
     assert all(0 <= a < b <= total for a, b in intervals)
     length = sum(b - a for a, b in intervals)
+    check_stems(k + "-social", length)
     for out, size in [("X", [1920, 1080]), ("TikTok", [1080, 1920])]:
         stem = f"DappFence-{k}-{out}"
         check(stem, length, size, "build", stem)
@@ -91,6 +102,9 @@ if (R / ".git").exists():
             path,
             re.I,
         ), path
+        if p.suffix == ".flac":
+            assert p.parent in (R / "audio/dialogue", R / "audio/beds"), path
+            assert p.stem.removesuffix("-social") in spec, path
         if p.suffix == ".mp4":
             assert all(s["codec_type"] == "video" for s in probe(p)), path
         if p.suffix in [
@@ -108,7 +122,7 @@ if (R / ".git").exists():
                 r"-----BEGIN [A-Z ]*PRIVATE KEY|gh[pousr]_[a-zA-Z0-9]{30,}|SECRET_KEY=[0-9a-f]{64}",
                 p.read_text(),
             ), path
-for doc in [R / "README.md", R / "NOTICE.md", *sorted((R / "docs").glob("*.md"))]:
+for doc in [*sorted(R.glob("*.md")), *sorted((R / "docs").glob("*.md"))]:
     for href in re.findall(r"\]\(([^\s)]+)\)", doc.read_text()):
         if href.startswith(("https://", "http://", "#")):
             continue

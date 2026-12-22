@@ -57,7 +57,9 @@ The Art composition contains frames for the background and explanatory scenes. T
 
 ## Audio and scripts
 
-The nine M4A files contain AAC copied from the delivered movies. The social mixes can be recreated by running make audio. In the Users promo the first syllable of the name is clipped in the blocking line. The sidecar uses the complete brand spelling. The shorts restore that word from the approved closing take. There is no new narration in these edits. A previous Users revision used authorized local synthesis. The developer performances come from the supplied Muse recordings. Audio generation and speaker assets are outside this repository.
+The nine M4A files contain AAC copied from the delivered movies. The social mixes can be recreated by running make audio. In the Users promo the first syllable of the name is clipped in the blocking line. The sidecar uses the complete brand spelling. The shorts restore that word from the approved closing take. There is no new narration in these edits. A previous Users revision used authorized local synthesis. The developer performances come from the supplied Muse recordings. See [VOICE.md](../VOICE.md) for the separate dialogue and instrumental tracks, source notes and the recording brief. The private voice model and speaker references stay outside the repository.
+
+Run `make stems` with the Python editing dependencies to apply the same social cuts to both stems. This replaces the six short FLACs. For a new Users recording with a complete blocking line, disable `repairName` in [cuts.json](../social/cuts.json) so the editor leaves the new line intact.
 
 Original instrumental scores and effects can be rendered in a separate Python environment using requirements-score.txt. Run python score.py in production/users. In production/developers run python score.py long and python score.py short. These are instrumental beds. The listening mixes remain authoritative for final voice and level.
 
@@ -65,4 +67,29 @@ Change the three cue sheets in scripts/Users.txt, Build.txt and Check.txt. Each 
 
 ## Distribution
 
-Finished MP4s and local render caches are excluded from Git. Preserve the three approved masters unchanged in the delivery archive. Keep the licensed media, program audio and software terms separate. Do not include private correspondence, browser profiles, voice samples or credentials in a release.
+Finished MP4s and local render caches are excluded from Git. Preserve the three approved masters unchanged in the delivery archive. Keep the licensed media, program audio and software terms separate. Do not include private correspondence, browser profiles, raw speaker references or credentials in a release.
+
+## Premiere Pro
+
+Use Python 3, FFmpeg and ffprobe from the project root. Supply the corresponding MP4 in
+`masters/` for a full film or `build/` for a short edit. See [file names](EDITS.md).
+The command accepts `Users`, `Build` or `Check` followed by `full`, `X` or `TikTok`.
+
+```sh
+python3 tools/handoff.py Users
+python3 tools/handoff.py Build TikTok
+python3 tools/handoff.py Check X
+```
+
+Each command writes one folder under `build/handoff/` and stops if that folder exists.
+Import `Picture.mp4` into Premiere Pro and create a sequence from the clip. Place
+`Dialogue.wav` and `Music-FX.wav` on separate audio tracks at the first frame. Center
+the mono dialogue and preserve the stereo bed. Add `English.srt` as a caption track
+if needed. `Script.txt` has the cue times. Compare levels with the original M4A
+before export. Save the sequence as a Premiere project.
+
+This transfers the original video stream without re-encoding and checks each WAV against
+the picture length. Graphics are part of the picture. Remotion components, expressions
+and keyframes stay in the source project. No native `.prproj` or After Effects layers
+are generated. For a change within a scene, render its revised source and replace that
+part of the picture in your sequence.
