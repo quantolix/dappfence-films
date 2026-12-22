@@ -26,6 +26,16 @@ from the developer’s build to the warning a user sees when a file changes.
 Each film has two shorter edits for [X and TikTok](docs/EDITS.md). The landscape and portrait
 versions share the same narration. Each portrait shot follows the relevant part of the screen.
 
+### Can I rebuild the films with the original narration?
+
+Yes. Each [soundtrack](audio/) contains the existing narration, music, and effects in one stereo
+mix. You can change the picture and keep that audio. Changing a script or subtitle does not
+generate speech. For new lines, supply a new recording or an authorized replacement mix.
+The repository includes neither isolated speech tracks nor a voice model.
+
+The Users film includes three finished video segments. See the [frame ranges and editing
+options](docs/PRODUCTION.md#users) before changing the comparison, warning, or closing shot.
+
 ## Quick Start
 
 ### Run the Vite Example
